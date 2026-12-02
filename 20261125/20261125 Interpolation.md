@@ -1,4 +1,4 @@
-# Interpolation: Polynomial, Lagrange, Newton, Hermite and Taylor
+# ISLP Chapter 7 (Supp): Interpolation: Polynomial, Lagrange, Newton, Hermite and Taylor
 
 **Summary.** Polynomial interpolation has one answer: a unique polynomial of degree at most $n$ through $n+1$ points. The monomial (Vandermonde), Lagrange and Newton forms are three ways of writing it. Hermite interpolation also matches derivatives (repeated nodes), and the Taylor polynomial is the extreme case where all conditions are placed at a single point.
 
