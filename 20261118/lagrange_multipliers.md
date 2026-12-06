@@ -1,6 +1,6 @@
 # Lagrange Multipliers: A General Introduction
 
-> **Summary.** To optimize $f(x)$ subject to $g(x) = c$, solve $\nabla L = 0$ for $L = f - \lambda (g - c)$. At the optimum $\nabla f = \lambda \nabla g$ (tangency), and $\lambda = df^\ast/dc$ is the value of relaxing the constraint.
+**Summary.** To optimize $f(x)$ subject to $g(x) = c$, solve $\nabla L = 0$ for $L = f - \lambda (g - c)$. At the optimum $\nabla f = \lambda \nabla g$ (tangency), and $\lambda = df^\ast/dc$ is the value of relaxing the constraint.
 
 Sections marked (\*) are more advanced.
 
