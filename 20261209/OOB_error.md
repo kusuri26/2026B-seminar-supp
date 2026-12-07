@@ -102,4 +102,4 @@ So the OOB error is "LOOCV for bagging, for free". With $B$ large enough, the OO
 
 ## 8. One-line summary
 
-> Each tree leaves out about $e^{-1} \approx 37\%$ of the data. Predict every observation using only the trees that left it out, and the resulting error is an honest, LOOCV-like estimate of the test error that costs nothing extra to compute.
+Each tree leaves out about $e^{-1} \approx 37\%$ of the data. Predict every observation using only the trees that left it out, and the resulting error is an honest, LOOCV-like estimate of the test error that costs nothing extra to compute.
