@@ -1,6 +1,6 @@
-# Lagrange Multipliers: A General Introduction
+# Lagrange Multipliers and KKT Conditions: A General Introduction
 
-**Summary.** To optimize $f(x)$ subject to $g(x) = c$, solve $\nabla L = 0$ for $L = f - \lambda (g - c)$. At the optimum $\nabla f = \lambda \nabla g$ (tangency), and $\lambda = df^\ast/dc$ is the value of relaxing the constraint.
+**Summary.** To optimize $f(x)$ subject to $g(x) = c$, solve $\nabla L = 0$ for $L = f - \lambda (g - c)$. At the optimum $\nabla f = \lambda \nabla g$ (tangency), and $\lambda = df^\ast/dc$ is the value of relaxing the constraint. For an inequality constraint $g(x) \le c$, the KKT conditions add $\mu \ge 0$ and complementary slackness $\mu\,(g(x^\ast)-c)=0$.
 
 Sections marked (\*) are more advanced.
 
@@ -232,6 +232,18 @@ Each condition has a picture in Figure 3:
 4. **Complementary slackness** summarizes the first two cases: either $\mu = 0$ (panel a, the constraint is not binding), or $g(x^\ast) = c$ (panel b, $x^\ast$ is on the boundary). In both cases $\mu \left( g(x^\ast) - c \right) = 0$.
 
 In one sentence: **at the optimum, every direction that lowers $f$ leads out of the feasible region.** If $x^\ast$ is inside, there is no such direction at all ($\nabla f = 0$). If $x^\ast$ is on the boundary, the descent direction points straight out ($-\nabla f = \mu \nabla g$, $\mu \ge 0$).
+
+**The same picture in 3D.** Figure 4 draws $f$ as a bowl over the $(x_1, x_2)$-plane. The shaded disk on the floor is the feasible region, and the blue curve is its boundary lifted onto the bowl, so the lowest point of that curve is the best boundary point. Minimizing $f$ subject to $g \le c$ means finding the lowest point of the bowl **above the disk**.
+
+![KKT geometry in 3D](kkt_geometry_3d.png)
+
+*Figure 4. The three cases of Figure 3 drawn as surfaces, with $f(x) = \tfrac12 \lVert x - a \rVert^2$ (the factor $\tfrac12$ only rescales the height). Red curve: the downhill path from the tested point, i.e. the direction $-\nabla f$. Blue arrow: $\nabla g$. (a) The bottom of the bowl lies above the disk, so $x^\ast = a$ and $\mu = 0$. (b) The bottom lies outside the disk; going downhill from $x^\ast$ leaves the region in the direction of $\nabla g$, so $\mu \gt 0$. (c) At the boundary point $\tilde x$ the bowl still slopes down into the disk, opposite to $\nabla g$, so $\mu$ would be negative and $\tilde x$ is not optimal. In (c), $a = (0.4, 0.3)$ is placed on the ray through $\tilde x = (0.8, 0.6)$ so that $-\nabla f$ is exactly opposite to $\nabla g$.*
+
+Read in 3D, the three cases are:
+
+- **(a)** The bowl's lowest point is already above the disk, so the constraint is irrelevant.
+- **(b)** The bowl's lowest point is outside the disk, so the best one can do is walk to the boundary; the boundary curve's lowest point is $x^\ast$, and from there "downhill" points outward.
+- **(c)** If "downhill" points inward, one can keep walking down inside the disk, so a boundary point with $\mu \lt 0$ can never be the minimum.
 
 - For **convex** problems (convex $f$ and $g$), the KKT conditions are necessary and sufficient for a global optimum.
 - For non-convex problems they are only necessary (under regularity conditions); a KKT point may be a local optimum or a saddle point.
