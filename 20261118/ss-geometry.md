@@ -258,6 +258,117 @@ $$
 
 A small angle means the data point lies close to the model space, which gives a large $F$.
 
+### Why the $F$ test uses a one-tailed p-value
+
+The $F$ test looks only at the upper tail because any departure from $H_0$ makes $F$ larger, never smaller. One-tailed in $F$ does **not** mean one-sided in the means: the test detects differences in any direction.
+
+**1. What $F$ measures.**
+
+$$
+\mathrm E(\text{Within MS})=\sigma^2,\qquad
+\mathrm E(\text{Between MS})=\sigma^2+\frac{\sum_i n_i(\mu_i-\bar\mu)^2}{k-1}.
+$$
+
+The extra term is a sum of squares, so it is $\ge0$ and equals $0$ only when all $\mu_i$ are equal. Whatever the pattern of differences, it pushes Between MS up: under $H_0$, $F\approx1$; under $H_1$, in any direction, $F$ tends to be $>1$. The rejection region is therefore $\{F>F_{k-1,\,n-k,\,1-\alpha}\}$, and
+
+$$
+p=P\big(F_{k-1,\,n-k}\ge F_{\text{obs}}\big).
+$$
+
+**Proof of the two expectations.**
+
+*Model.* $y_{ij}=\mu_i+\varepsilon_{ij}$ with $\varepsilon_{ij}$ independent, $\mathrm E(\varepsilon_{ij})=0$, $\mathrm{Var}(\varepsilon_{ij})=\sigma^2$ (normality is not needed here). Write
+
+$$
+\bar\varepsilon_i=\frac1{n_i}\sum_{j}\varepsilon_{ij},\qquad
+\bar\varepsilon=\frac1n\sum_{i}\sum_j\varepsilon_{ij}=\sum_i\frac{n_i}{n}\bar\varepsilon_i,\qquad
+\bar\mu=\sum_i\frac{n_i}{n}\mu_i ,
+$$
+
+so that $\bar y_i=\mu_i+\bar\varepsilon_i$ and $\bar y=\bar\mu+\bar\varepsilon$. Two facts are used repeatedly:
+
+$$
+\mathrm E(\bar\varepsilon_i^2)=\mathrm{Var}(\bar\varepsilon_i)=\frac{\sigma^2}{n_i},\qquad
+\mathrm E(\bar\varepsilon^2)=\mathrm{Var}(\bar\varepsilon)=\frac{\sigma^2}{n}.
+$$
+
+*Within MS.* Within group $i$ the means $\mu_i$ cancel: $y_{ij}-\bar y_i=\varepsilon_{ij}-\bar\varepsilon_i$. Expanding the square and using $\sum_j\varepsilon_{ij}=n_i\bar\varepsilon_i$,
+
+$$
+\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_j\varepsilon_{ij}^2-2\bar\varepsilon_i\sum_j\varepsilon_{ij}+n_i\bar\varepsilon_i^2
+=\sum_j\varepsilon_{ij}^2-n_i\bar\varepsilon_i^2 .
+$$
+
+Taking expectations,
+
+$$
+\mathrm E\Big[\sum_j(y_{ij}-\bar y_i)^2\Big]=n_i\sigma^2-n_i\cdot\frac{\sigma^2}{n_i}=(n_i-1)\sigma^2 .
+$$
+
+Summing over the $k$ groups gives $\mathrm E(\text{Within SS})=(n-k)\sigma^2$, hence
+
+$$
+\mathrm E(\text{Within MS})=\mathrm E\Big(\frac{\text{Within SS}}{n-k}\Big)=\sigma^2 .
+$$
+
+This holds whether or not $H_0$ is true, because the $\mu_i$ cancel.
+
+*Between MS.* Now the means do not cancel:
+
+$$
+\bar y_i-\bar y=\underbrace{(\mu_i-\bar\mu)}_{\text{fixed}}+\underbrace{(\bar\varepsilon_i-\bar\varepsilon)}_{\text{random}} .
+$$
+
+Squaring, weighting by $n_i$ and summing,
+
+$$
+\text{Between SS}=\sum_i n_i(\mu_i-\bar\mu)^2
++2\sum_i n_i(\mu_i-\bar\mu)(\bar\varepsilon_i-\bar\varepsilon)
++\sum_i n_i(\bar\varepsilon_i-\bar\varepsilon)^2 .
+$$
+
+- The first term is a constant.
+- The cross term has expectation $0$, since $\mathrm E(\bar\varepsilon_i-\bar\varepsilon)=0$.
+- For the last term, use $\sum_i n_i\bar\varepsilon_i=n\bar\varepsilon$ (the same algebra as in the within step):
+$$
+\sum_i n_i(\bar\varepsilon_i-\bar\varepsilon)^2=\sum_i n_i\bar\varepsilon_i^2-n\bar\varepsilon^2,
+\qquad
+\mathrm E\Big[\sum_i n_i\bar\varepsilon_i^2-n\bar\varepsilon^2\Big]=\sum_i n_i\frac{\sigma^2}{n_i}-n\frac{\sigma^2}{n}=(k-1)\sigma^2 .
+$$
+
+Therefore
+
+$$
+\mathrm E(\text{Between SS})=(k-1)\sigma^2+\sum_i n_i(\mu_i-\bar\mu)^2,
+\qquad
+\mathrm E(\text{Between MS})=\sigma^2+\frac{\sum_i n_i(\mu_i-\bar\mu)^2}{k-1}. \qquad\blacksquare
+$$
+
+*Remarks.*
+
+- The pattern "$(\text{number of terms})-1$" in both steps is the degrees-of-freedom count: one mean is estimated each time ($\bar y_i$ within a group, $\bar y$ across groups), and each estimated mean removes one $\sigma^2$.
+- The expectations compare numerator and denominator *on average*; they do not give $\mathrm E(F)$ exactly. Under normality the exact statement is $F\sim F_{k-1,\,n-k}(\lambda)$, a noncentral $F$ with noncentrality $\lambda=\sum_i n_i(\mu_i-\bar\mu)^2/\sigma^2$. Its distribution is stochastically increasing in $\lambda$, and $\lambda=0$ exactly under $H_0$. This is the precise form of "any departure from $H_0$ makes $F$ larger", and it is why only the upper tail is used.
+
+**2. Squaring has already absorbed the signs.** A two-sided $t$ test checks both $\bar y_1-\bar y_2>0$ and $<0$. ANOVA squares the deviations $\bar y_i-\bar y$, so both directions become positive contributions. With $k=2$ the two tests agree exactly:
+
+$$
+F=t^2,\qquad P\big(F_{1,\,n-2}\ge t_{\text{obs}}^2\big)=P\big(|T_{n-2}|\ge|t_{\text{obs}}|\big).
+$$
+
+The one-tailed $F$ p-value is the two-sided $t$ p-value. The $\chi^2$ test for a contingency table is upper-tail only for the same reason.
+
+**3. What a small $F$ means.** $F$ close to $0$ means the group means agree more closely than chance would allow. That is not evidence that the means differ; if anything it suggests a problem:
+
+- the data are "too good to be true" (Fisher used the lower tail this way to question Mendel's pea data);
+- the within-group variance is inflated, for example by outliers or a missing covariate;
+- the observations are not independent.
+
+A lower-tail check can be a diagnostic, but it is not part of the test of $H_0:\mu_1=\dots=\mu_k$.
+
+**4. In the geometry.** Since $F=\dfrac{n-k}{k-1}\cot^2\theta$, group differences in any direction tilt $\mathbf y-\bar y\mathbf 1$ toward the model space, which makes $\theta$ smaller and $F$ larger. Only "close to the model space" is evidence against $H_0$, so only one tail matters.
+
+> **For the board:** ANOVA squares the deviations of the group means, so a difference in any direction makes $F$ larger. The upper tail of $F$ already covers every alternative: the $F$ test is one-tailed, but it tests an any-direction hypothesis.
+
 ---
 
 ## 5. Degrees of freedom are dimensions
