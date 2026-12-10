@@ -1,5 +1,5 @@
-# 2026B Seminar Supplements
+# Stats Supplements
 
-Supplementary notes for the 2026B statistical learning seminar.
+Some supplementary notes for lectures and seminars.
 
 Website: <https://kusuri26.github.io/2026B-seminar-supp/>
